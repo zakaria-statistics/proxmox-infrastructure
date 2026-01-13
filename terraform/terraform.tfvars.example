@@ -1,0 +1,17 @@
+# Proxmox Configuration
+proxmox_host         = "https://192.168.1.50:8006"
+proxmox_token_id     = "terraform@pve!mcp-token"
+proxmox_token_secret = "your-secret-here"
+proxmox_node         = "pve"
+
+# SSH Configuration
+ssh_public_key = "ssh-rsa AAAA... your-key"
+
+# Network Configuration
+network_gateway  = "192.168.1.1"
+k8s_control_ip   = "192.168.1.221/24"
+k8s_worker_01_ip = "192.168.1.222/24"
+k8s_worker_02_ip = "192.168.1.223/24"
+
+# Template
+vm_template_id = 9000

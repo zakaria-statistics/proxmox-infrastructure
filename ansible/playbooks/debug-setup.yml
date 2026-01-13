@@ -1,0 +1,6 @@
+---
+- name: Test Setup
+  hosts: k8s_workers
+  gather_facts: true
+  tasks:
+    - ping:

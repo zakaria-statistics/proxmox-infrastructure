@@ -1,0 +1,6 @@
+---
+- import_playbook: playbooks/k8s-prerequisites.yml
+
+- import_playbook: playbooks/k8s-master.yml
+
+- import_playbook: playbooks/k8s-workers.yml

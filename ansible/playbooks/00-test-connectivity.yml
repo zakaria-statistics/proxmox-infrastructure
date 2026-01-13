@@ -1,0 +1,24 @@
+---
+- name: Test Ansible connectivity to all hosts
+  hosts: k8s_all
+  gather_facts: yes
+  tasks:
+    - name: Ping all hosts
+      ansible.builtin.ping:
+
+    - name: Display connection info
+      ansible.builtin.debug:
+        msg: "✅ Connected to {{ ansible_hostname }} ({{ ansible_default_ipv4.address }})"
+
+    - name: Check uptime
+      ansible.builtin.command: uptime
+      register: uptime_result
+      changed_when: false
+
+    - name: Show uptime
+      ansible.builtin.debug:
+        msg: "Uptime: {{ uptime_result.stdout }}"
+
+    - name: Gather OS info
+      ansible.builtin.debug:
+        msg: "OS: {{ ansible_distribution }} {{ ansible_distribution_version }}"
